@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary-red: #cc0000;
+    --primary-orange: #ffa51f;
+    --light-bg: #fff9f2;
+    --dark-text: #333333;
+    --light-text: #ffffff;
+    --gray-text: #666666;
+    --shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--dark-text);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    background: linear-gradient(135deg, var(--primary-red), var(--primary-orange));
+    color: var(--light-text);
+    padding: 1rem 0;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--light-text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all .3s ease;
+    padding: .5rem 1rem;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    background: rgba(255,255,255,.2);
+}
+
+.search-bar {
+    display: flex;
+    background: #fff;
+    border-radius: 30px;
+    overflow: hidden;
+    padding: .5rem;
+    width: 300px;
+}
+
+.search-bar input {
+    border: none;
+    padding: .5rem 1rem;
+    flex-grow: 1;
+    outline: none;
+}
+
+.search-bar button {
+    background: var(--primary-red);
+    border: none;
+    color: white;
+    padding: .5rem 1rem;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.hero {
+    background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), 
+    url('https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b');
+    background-size: cover;
+    background-position: center;
+    padding: 5rem 0;
+    color: white;
+    text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .header-content { flex-direction: column; }
+    nav ul { flex-wrap: wrap; justify-content: center; }
+    .search-bar { width: 100%; max-width: 400px; }
+    .hero h1 { font-size: 2.2rem; }
+}
+
+@media (max-width: 480px) {
+    nav ul { gap: .5rem; }
+    nav a { padding: .4rem; font-size: .9rem; }
+    .hero h1 { font-size: 1.8rem; }
+}
